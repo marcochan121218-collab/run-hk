@@ -69,6 +69,8 @@ footer b{cursor:pointer;color:#FF5A1F}
 </style>
 </head>
 <body>
+<audio id="bgMusic" loop preload="none"><source src="https://www.bensound.com/bensound-music/bensound-energy.mp3" type="audio/mpeg"></audio>
+<button id="musicBtn" onclick="toggleMusic()" style="position:fixed;top:6px;right:38px;z-index:9999;font-size:18px;background:white;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)">🎵</button>
 <button id="chocoBtn" onclick="getChoco()">🍫</button>
 <div id="home">
  <div id="homeUser" onclick="showPage('profile')"><span id="homeAvatar"></span><span id="homeName">跑步新手</span></div>
@@ -83,6 +85,7 @@ footer b{cursor:pointer;color:#FF5A1F}
  <button onclick="showPage('goals')">🎯 目標🤩</button>
  <button onclick="showPage('daily')">📋 任務</button>
  <button onclick="showPage('warmup')">🔥 熱身</button>
+ <button onclick="showPage('sport')">🏋️ 運動</button>
  <button onclick="showPage('routes')">🗺️ 路線</button>
  <button onclick="showPage('records')">📊 記錄</button>
  <button onclick="showPage('rank')">🏆 排行榜</button>
@@ -92,7 +95,6 @@ footer b{cursor:pointer;color:#FF5A1F}
  </div>
  </div>
 </div>
-
 <div class="page" id="page-profile"><button class="back" onclick="goHome()">← 返回</button>
  <div class="section"><h2>👤 個人頁面</h2>
  <div class="profile-box">
@@ -108,7 +110,6 @@ footer b{cursor:pointer;color:#FF5A1F}
  <div style="margin-top:14px;background:white;padding:16px;border-radius:16px"><b>🏆 成就 <span id="achCount"></span></b><p style="font-size:13px;color:#999">已獲得會排前面，㩒成就睇完成方法，有咗嘅可以佩戴做稱號</p><div id="achNormal"></div><div id="achPro"></div><div id="achDevil"></div><div id="achHidden"></div><div id="achGod"></div><div id="achFood"></div></div>
  <div style="margin-top:14px;background:white;padding:16px;border-radius:16px"><b>🔥 最常完成</b><div id="mostBox" style="margin-top:8px"></div></div></div>
 </div>
-
 <div class="page" id="page-checkin"><button class="back" onclick="goHome()">← 返回</button>
  <div class="section"><h2>📅 每日簽到</h2><p id="checkinMonthLabel"></p>
  <div id="checkinGrid" class="check-grid" style="margin-bottom:14px"></div>
@@ -117,7 +118,8 @@ footer b{cursor:pointer;color:#FF5A1F}
 
 <div class="page" id="page-goals"><button class="back" onclick="goHome()">← 返回</button><div class="section"><h2>🎯 目標🤩</h2><div id="goalList" style="display:grid;gap:10px"></div></div></div>
 <div class="page" id="page-daily"><button class="back" onclick="goHome()">← 返回</button><div class="section"><h2>📋 每日 / 每周任務</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="task-box"><b>☀️ 每日任務</b><div id="dailyTask" style="margin:10px 0"></div><div id="dailyProgress" style="font-size:13px;color:#666"></div><button class="btn btn-green" onclick="claimDaily()">🎁 領取每日獎勵 +100 XP</button></div><div class="task-box"><b>📅 每周任務</b><div id="weeklyTask" style="margin:10px 0"></div><div id="weeklyProgress" style="font-size:13px;color:#666"></div><button class="btn btn-orange" onclick="claimWeekly()">🎁 領取每周獎勵 +1000 XP</button></div></div></div></div>
-<div class="page" id="page-warmup"><button class="back" onclick="goHome()">← 返回</button><div class="section"><h2>🔥 熱身</h2><p>簡單每下 2 XP / 高手每下 3 XP / 困難每下 5 XP</p><div class="grid" id="warmGrid"></div></div></div>
+<div class="page" id="page-warmup"><button class="back" onclick="goHome()">← 返回</button><div class="section"><h2>🔥 熱身 · 36 款</h2><p>簡單每下 2 XP / 高手每下 3 XP / 困難每下 5 XP</p><div class="grid" id="warmGrid"></div></div></div>
+<div class="page" id="page-sport"><button class="back" onclick="goHome()">← 返回</button><div class="section"><h2>🏋️ 運動 · 6 款</h2><p>簡單每下 2 XP / 高手每下 3 XP / 困難每下 5 XP</p><div class="grid" id="sportGrid"></div></div></div>
 <div class="page" id="page-routes"><button class="back" onclick="goHome()">← 返回</button><div class="section"><h2>🗺️ 全部路線 · 20 條</h2><p>簡單 200 XP / 普通 250 XP / 高手 350 XP / 困難 500 XP</p><div class="grid" id="routeGrid"></div></div></div>
 <div class="page" id="page-records"><button class="back" onclick="goHome()">← 返回</button><div class="section"><h2>📊 記錄系統</h2><p>分 4 個小區域</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button class="btn btn-orange" onclick="showRecordCat('all')">全部</button><button class="btn btn-grey" onclick="showRecordCat('route')">🏃 跑步徑</button><button class="btn btn-grey" onclick="showRecordCat('warm')">🔥 熱身</button><button class="btn btn-grey" onclick="showRecordCat('battle')">⚔️ 對戰</button><button class="btn btn-grey" onclick="showRecordCat('food')">🍽️ 成就</button></div><div id="recordList"></div></div></div>
 
@@ -143,9 +145,7 @@ footer b{cursor:pointer;color:#FF5A1F}
 <div class="modal" id="resetModal"><div class="confirm-box"><h3>真的要重設進度？</h3><p>你會失去目前的進度。<br>第 <b id="resetStep"></b> 次確認，共 3 次。</p><button class="btn btn-grey" onclick="cancelReset()">按錯了，返主畫面</button><button class="btn btn-orange" onclick="confirmReset()">確認</button></div></div>
 <div class="modal" id="achModal"><div class="confirm-box"><h3 id="achModalTitle"></h3><p id="achModalDesc" style="color:#666"></p><p id="achModalStatus" style="font-weight:bold"></p><button class="btn btn-grey" onclick="closeAch()">關閉</button><button class="btn btn-orange" id="achEquipBtn" onclick="equipAch()" style="display:none">✨ 佩戴呢個稱號</button><button class="btn btn-grey" id="achUnequipBtn" onclick="unequipAch()" style="display:none">取消佩戴</button></div></div>
 <div class="modal" id="playerModal"><div class="confirm-box" style="max-width:460px"><h3 id="playerNameTitle"></h3><div id="playerDetail" style="text-align:left;margin:12px 0"></div><button class="btn btn-orange" onclick="closePlayer()">關閉</button></div></div>
-
-<footer>網站由 <b onclick="getMacaron()">馬卡龍</b> 製作</footer>
-
+<footer>網站由 <b onclick="getMacaron()">馬卡龍</b> 製作</
 <script>
 let xp=parseInt(localStorage.getItem('run_xp')||'0');
 let done=JSON.parse(localStorage.getItem('run_done')||'[]');
@@ -172,19 +172,7 @@ let bots=JSON.parse(localStorage.getItem('run_bots')||'null');
 let botWeek=localStorage.getItem('run_botWeek')||'';
 let ownedShop=JSON.parse(localStorage.getItem('run_shop')||'[]');
 let current=-1,currentWarm=-1,recordCat='all',currentAch=null,battleTimerId=null,battleElapsed=0,battleOpp=null,battleTask=null;
-// XP 格式化：8億、35萬、1.2億，唔再顯示超長數字
-function fmtXP(n){
- n=Math.max(0,Math.floor(n));
- if(n>=100000000){
- let v=n/100000000;
- return (v>=100?Math.round(v): v%1===0? v: Math.round(v*10)/10) + '億';
- }
- if(n>=10000){
- let v=n/10000;
- return (v>=100?Math.round(v): v%1===0? v: Math.round(v*10)/10) + '萬';
- }
- return String(n);
-}
+function fmtXP(n){ n=Math.max(0,Math.floor(n)); if(n>=100000000){ let v=n/100000000; return (v>=100?Math.round(v): v%1===0? v: Math.round(v*10)/10) + '億'; } if(n>=10000){ let v=n/10000; return (v>=100?Math.round(v): v%1===0? v: Math.round(v*10)/10) + '萬'; } return String(n); }
 function displayName(){ return equippedTitle ? `${playerName} · ${equippedTitle}`: playerName; }
 function levelNeeds(){let arr=[0];let need=50;for(let lv=1;lv<=1000;lv++){arr[lv]=need;need=Math.floor(need*1.1);}return arr;}
 function getLevelInfo(t){const needs=levelNeeds();let left=t,lv=1;while(lv<1000&&left>=needs[lv]){left-=needs[lv];lv++;}return{lv,xpInLevel:left,need:needs[lv]};}
@@ -212,6 +200,14 @@ const routes=[
  {cat:'devil',xp:500,title:'19. 針山 → 草山',start:'菠蘿壩',end:'大圍站',rest:'鉛礦坳',time:'06:00',dist:'12 KM',food:'2L 水',img:'https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80'},
  {cat:'devil',xp:500,title:'20. 麥理浩徑 3-4段',start:'城門水塘',end:'大埔滘',rest:'鉛礦坳',time:'05:30',dist:'16 KM',food:'2.5L 水',img:'https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80'},
 ];
+const sports=[
+ {cat:'new',per:2,title:'1. 開合跳 30 下',desc:'全身熱身，心跳加速。',time:'3 分鐘',reps:'30 下',img:'https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800&q=80'},
+ {cat:'new',per:2,title:'2. 深蹲 20 下',desc:'練大腿同屁股。',time:'3 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80'},
+ {cat:'pro',per:3,title:'3. 掌上壓 15 下',desc:'練手臂同胸。',time:'4 分鐘',reps:'15 下',img:'https://images.unsplash.com/photo-1596357395217-80de13130e92?w=800&q=80'},
+ {cat:'pro',per:3,title:'4. 平板支撐 60 秒',desc:'練核心，唔好塌腰。',time:'4 分鐘',reps:'60 秒',img:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80'},
+ {cat:'pro',per:3,title:'5. 弓箭步 20 下',desc:'前後腳交替弓箭步。',time:'4 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80'},
+ {cat:'devil',per:5,title:'6. 波比跳 10 下',desc:'最攰但最有效。',time:'5 分鐘',reps:'10 下',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80'},
+];
 const warms=[
  {cat:'new',per:2,title:'1. 原地踏步',desc:'原地抬腳，唔怕嘈到樓下。',time:'3 分鐘',reps:'100 下',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80'},
  {cat:'new',per:2,title:'2. 靠牆深蹲',desc:'背貼牆慢慢蹲，練大腿。',time:'3 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80'},
@@ -223,209 +219,81 @@ const warms=[
  {cat:'pro',per:3,title:'8. 開合跳 (輕版)',desc:'細幅度開合跳。',time:'3 分鐘',reps:'40 下',img:'https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800&q=80'},
  {cat:'devil',per:5,title:'9. 波比跳 (慢版)',desc:'蹲低 + 撐地 + 企返。',time:'5 分鐘',reps:'15 下',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80'},
  {cat:'devil',per:5,title:'10. 靠牆靜蹲 60 秒',desc:'背貼牆蹲住唔郁，60 秒 x 3。',time:'5 分鐘',reps:'3 組',img:'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80'},
+ {cat:'new',per:2,title:'11. 頸部拉筋',desc:'左右前後輕輕拉頸，唔好大力。',time:'2 分鐘',reps:'每邊 10 秒',img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80'},
+ {cat:'new',per:2,title:'12. 手臂拉筋',desc:'一隻手拉住另一隻手臂拉筋。',time:'2 分鐘',reps:'每邊 10 秒',img:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80'},
+ {cat:'new',per:2,title:'13. 大腿拉筋',desc:'企定扶牆，拉起一隻腳拉大腿前側。',time:'3 分鐘',reps:'每邊 10 秒',img:'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80'},
+ {cat:'new',per:2,title:'14. 小腿拉筋',desc:'弓箭步向前壓，拉後腳小腿。',time:'3 分鐘',reps:'每邊 10 秒',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80'},
+ {cat:'new',per:2,title:'15. 轉動膊頭',desc:'膊頭向前向後慢慢畫圈。',time:'2 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80'},
+ {cat:'new',per:2,title:'16. 轉動腰',desc:'雙手叉腰，腰慢慢畫大圈。',time:'2 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80'},
+ {cat:'new',per:2,title:'17. 轉動膝頭',desc:'雙腳合埋，膝頭輕輕畫圈。',time:'2 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80'},
+ {cat:'new',per:2,title:'18. 原地跑',desc:'原地輕鬆跑，熱身心肺。',time:'3 分鐘',reps:'100 下',img:'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80'},
+ {cat:'new',per:2,title:'19. 轉動手腕腳腕',desc:'手腕腳腕一齊轉，預防扭親。',time:'2 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80'},
+ {cat:'new',per:2,title:'20. 腰部扭轉',desc:'企直左右扭腰，拉鬆腰側。',time:'2 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80'},
+ {cat:'new',per:2,title:'21. 手臂繞圈',desc:'雙手伸直向前向後大圈轉，熱身膊頭。',time:'2 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80'},
+ {cat:'new',per:2,title:'22. 腳尖點地',desc:'企定腳尖前後左右點地，熱身腳腕。',time:'2 分鐘',reps:'30 下',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80'},
+ {cat:'new',per:2,title:'23. 肩胛拉伸',desc:'雙手背後互扣，向後拉開膊頭。',time:'2 分鐘',reps:'每邊 10 秒',img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80'},
+ {cat:'new',per:2,title:'24. 坐姿轉體',desc:'坐喺櫈度左右轉腰，拉鬆腰背。',time:'2 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80'},
+ {cat:'pro',per:3,title:'25. 高抬腿',desc:'膝頭抬到腰咁高，原地快跑。',time:'3 分鐘',reps:'40 下',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80'},
+ {cat:'pro',per:3,title:'26. 後踢腿',desc:'腳跟踢向屁股，練大腿後側。',time:'3 分鐘',reps:'40 下',img:'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80'},
+ {cat:'pro',per:3,title:'27. 側滑步',desc:'左右滑步，練橫向移動。',time:'3 分鐘',reps:'40 下',img:'https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800&q=80'},
+ {cat:'pro',per:3,title:'28. 弓箭步',desc:'前後腳弓箭步，練大腿同平衡。',time:'4 分鐘',reps:'每腳 15 下',img:'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80'},
+ {cat:'pro',per:3,title:'29. 深蹲',desc:'標準深蹲，膝頭唔好過腳尖。',time:'4 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80'},
+ {cat:'pro',per:3,title:'30. 側向弓箭步',desc:'向左向右大步弓箭步，練大腿內側。',time:'4 分鐘',reps:'每邊 15 下',img:'https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=800&q=80'},
+ {cat:'pro',per:3,title:'31. 臀橋',desc:'瞓低抬起屁股，練臀部同腰。',time:'4 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80'},
+ {cat:'pro',per:3,title:'32. 跳繩模擬',desc:'唔使真繩，原地扮跳繩，練心肺。',time:'3 分鐘',reps:'100 下',img:'https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800&q=80'},
+ {cat:'pro',per:3,title:'33. 蜘蛛俠爬行',desc:'四肢落地向前爬，好似蜘蛛俠咁。',time:'3 分鐘',reps:'20 下',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80'},
+ {cat:'devil',per:5,title:'34. 登山跑',desc:'平板姿勢，雙腳快速交替向胸前跑。',time:'4 分鐘',reps:'40 下',img:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80'},
+ {cat:'devil',per:5,title:'35. 側平板',desc:'側身平板撐住，左右各 30 秒 x 3。',time:'4 分鐘',reps:'3 組',img:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80'},
+ {cat:'devil',per:5,title:'36. 單腳站立',desc:'單腳企 30 秒，另一隻腳抬起，練平衡。',time:'3 分鐘',reps:'每腳 30 秒',img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80'},
 ];
-const tagMap={new:['🟢 簡單','tag-new'],normal:['🔵 普通','tag-normal'],pro:['🟠 高手','tag-pro'],devil:['🔴 困難','tag-devil']};
+ const tagMap={new:['🟢 簡單','tag-new'],normal:['🔵 普通','tag-normal'],pro:['🟠 高手','tag-pro'],devil:['🔴 困難','tag-devil']};
 const winLines=['🎉 太勁啦！你真係跑出嚟嘅王者！','🏆 贏得好靚！對手完全追唔到你！','🔥 呢場贏得好有型，繼續衝！','💪 你的堅持打敗咗對手，值得驕傲！','⭐ 勝利屬於你！你係今日嘅 MVP！'];
 const loseLines=['💛 唔好灰心，你已經好努力啦，再接再厲！','🌱 輸一次唔代表輸晒，下次一定贏返！','💪 休息一下，調整好再戰，你一定得！','✨ 每次落敗都係變強嘅開始，再接再厲！','🏃‍♂️ 堅持就係勝利，下一場等你反勝！'];
-const shopItems=[
- {id:'title_fire',name:'🔥 烈焰稱號',desc:'佩戴後名後面會顯示 🔥 烈焰稱號',price:500},
- {id:'title_star',name:'⭐ 星光稱號',desc:'佩戴後名後面會顯示 ⭐ 星光稱號',price:1000},
- {id:'avatar_frame',name:'🖼️ 金色頭像框',desc:'個人頁面頭像變金色框',price:2000},
- {id:'xp_boost',name:'⚡ 雙倍熱身卡（1日）',desc:'買咗之後今日熱身經驗變雙倍（示範）',price:5000},
- {id:'choco_snack',name:'🍫 巧克力零食',desc:'純粹好食，買嚟開心',price:100},
- {id:'macaron_snack',name:'🧁 馬卡龍零食',desc:'純粹好食，買嚟開心',price:100},
-];
+const shopItems=[{id:'title_fire',name:'🔥 烈焰稱號',desc:'佩戴後名後面會顯示 🔥 烈焰稱號',price:500},{id:'title_star',name:'⭐ 星光稱號',desc:'佩戴後名後面會顯示 ⭐ 星光稱號',price:1000},{id:'avatar_frame',name:'🖼️ 金色頭像框',desc:'個人頁面頭像變金色框',price:2000},{id:'xp_boost',name:'⚡ 雙倍熱身卡（1日）',desc:'買咗之後今日熱身經驗變雙倍（示範）',price:5000},{id:'choco_snack',name:'🍫 巧克力零食',desc:'純粹好食，買嚟開心',price:100},{id:'macaron_snack',name:'🧁 馬卡龍零食',desc:'純粹好食，買嚟開心',price:100}];
 function buildAchievements(){
  let list=[];const add=(cat,idx,title,ok,how)=>list.push({cat,idx,title,ok,how});
  const normalData=[['第一步','完成 1 條路線',done.length>=1],['跑出第一條','完成 1 條路線',done.length>=1],['完成 3 條路線','完成 3 條路線',done.length>=3],['完成 5 條路線','完成 5 條路線',done.length>=5],['完成 10 條路線','完成 10 條路線',done.length>=10],['完成全部路線','完成 20 條路線',done.length>=20],['簽到新手','簽到 1 次',checkinData.total>=1],['連簽 3 天','連續簽到 3 天',checkinData.maxStreak>=3],['連簽 7 天','連續簽到 7 天',checkinData.maxStreak>=7],['簽到 10 次','簽到 10 次',checkinData.total>=10],['簽到 30 次','簽到 30 次',checkinData.total>=30],['熱身新手','做 1 次熱身',Object.values(warmTimes).reduce((a,b)=>a+b,0)>=1],['做咗 10 次熱身','做 10 次熱身',Object.values(warmTimes).reduce((a,b)=>a+b,0)>=10],['做咗 30 次熱身','做 30 次熱身',Object.values(warmTimes).reduce((a,b)=>a+b,0)>=30],['做咗 100 次熱身','做 100 次熱身',Object.values(warmTimes).reduce((a,b)=>a+b,0)>=100],['累積 100 下','熱身累積 100 下',Object.values(warmCounts).reduce((a,b)=>a+b,0)>=100],['累積 500 下','熱身累積 500 下',Object.values(warmCounts).reduce((a,b)=>a+b,0)>=500],['累積 1000 下','熱身累積 1000 下',Object.values(warmCounts).reduce((a,b)=>a+b,0)>=1000],['設第一個目標','設定 1 個目標',Object.keys(goals).length>=1],['設 3 個目標','設定 3 個目標',Object.keys(goals).length>=3],['完成每日任務','領取每日任務獎勵',records.some(r=>r.type=='task'&&r.name.includes('每日'))],['完成每周任務','領取每周任務獎勵',records.some(r=>r.type=='task'&&r.name.includes('每周'))],['收藏第一張相','收藏 1 張相',photos.some(p=>p.fav)],['加入 5 張相','加入 5 張相',photos.length>=5],['改咗名','更改名稱一次',playerName!=='跑步新手'],['換咗頭像','更換頭像',!!avatarImg],['升到 Lv.5','達到 Lv.5',getLevelInfo(xp).lv>=5],['升到 Lv.10','達到 Lv.10',getLevelInfo(xp).lv>=10],['升到 Lv.20','達到 Lv.20',getLevelInfo(xp).lv>=20],['累積 1000 XP','累積 1000 XP',xp>=1000]];
  normalData.forEach(([t,how,ok],i)=>add('normal',i,'🟢 '+t,ok,how));
- const proData=[['高手入門','完成 1 條高手路線',done.filter(d=>routes[d].cat=='pro').length>=1],['完成 3 條高手路線','完成 3 條高手路線',done.filter(d=>routes[d].cat=='pro').length>=3],['完成全部高手路線','完成全部高手路線',done.filter(d=>routes[d].cat=='pro').length>=3],['高手熱身 10 次','高手熱身做 10 次',Object.entries(warmTimes).filter(([k])=>warms[k].cat=='pro').reduce((a,[,v])=>a+v,0)>=10],['高手熱身 30 次','高手熱身做 30 次',Object.entries(warmTimes).filter(([k])=>warms[k].cat=='pro').reduce((a,[,v])=>a+v,0)>=30],['高手累積 500 下','高手熱身累積 500 下',Object.entries(warmCounts).filter(([k])=>warms[k].cat=='pro').reduce((a,[,v])=>a+v,0)>=500],['高手累積 2000 下','高手熱身累積 2000 下',Object.entries(warmCounts).filter(([k])=>warms[k].cat=='pro').reduce((a,[,v])=>a+v,0)>=2000],['升到 Lv.30','達到 Lv.30',getLevelInfo(xp).lv>=30],['升到 Lv.50','達到 Lv.50',getLevelInfo(xp).lv>=50],['升到 Lv.80','達到 Lv.80',getLevelInfo(xp).lv>=80],['升到 Lv.100','達到 Lv.100',getLevelInfo(xp).lv>=100],['XP 5000','累積 5000 XP',xp>=5000],['XP 10000','累積 10000 XP',xp>=10000],['連簽 14 天','連簽 14 天',checkinData.maxStreak>=14],['連簽 30 天','連簽 30 天',checkinData.maxStreak>=30],['每周任務 5 次','領取每周任務 5 次',records.filter(r=>r.type=='task'&&r.name.includes('每周')).length>=5],['每日任務 20 次','領取每日任務 20 次',records.filter(r=>r.type=='task'&&r.name.includes('每日')).length>=20],['做齊 5 種熱身','做過 5 種熱身',Object.keys(warmTimes).length>=5],['收藏 10 張相','加入 10 張相',photos.length>=10],['目標 10 個','設定 10 個目標',Object.keys(goals).length>=10]];
+ const proData=[['高手入門','完成 1 條高手路線',done.filter(d=>routes[d].cat=='pro').length>=1],['完成 3 條高手路線','完成 3 條高手路線',done.filter(d=>routes[d].cat=='pro').length>=3],['完成全部高手路線','完成全部高手路線',done.filter(d=>routes[d].cat=='pro').length>=3],['高手熱身 10 次','高手熱身做 10 次',Object.entries(warmTimes).filter(([k])=>warms[k]&&warms[k].cat=='pro').reduce((a,[,v])=>a+v,0)>=10],['高手熱身 30 次','高手熱身做 30 次',Object.entries(warmTimes).filter(([k])=>warms[k]&&warms[k].cat=='pro').reduce((a,[,v])=>a+v,0)>=30],['高手累積 500 下','高手熱身累積 500 下',Object.entries(warmCounts).filter(([k])=>warms[k]&&warms[k].cat=='pro').reduce((a,[,v])=>a+v,0)>=500],['高手累積 2000 下','高手熱身累積 2000 下',Object.entries(warmCounts).filter(([k])=>warms[k]&&warms[k].cat=='pro').reduce((a,[,v])=>a+v,0)>=2000],['升到 Lv.30','達到 Lv.30',getLevelInfo(xp).lv>=30],['升到 Lv.50','達到 Lv.50',getLevelInfo(xp).lv>=50],['升到 Lv.80','達到 Lv.80',getLevelInfo(xp).lv>=80],['升到 Lv.100','達到 Lv.100',getLevelInfo(xp).lv>=100],['XP 5000','累積 5000 XP',xp>=5000],['XP 10000','累積 10000 XP',xp>=10000],['連簽 14 天','連簽 14 天',checkinData.maxStreak>=14],['連簽 30 天','連簽 30 天',checkinData.maxStreak>=30],['每周任務 5 次','領取每周任務 5 次',records.filter(r=>r.type=='task'&&r.name.includes('每周')).length>=5],['每日任務 20 次','領取每日任務 20 次',records.filter(r=>r.type=='task'&&r.name.includes('每日')).length>=20],['做齊 5 種熱身','做過 5 種熱身',Object.keys(warmTimes).length>=5],['收藏 10 張相','加入 10 張相',photos.length>=10],['目標 10 個','設定 10 個目標',Object.keys(goals).length>=10]];
  proData.forEach(([t,how,ok],i)=>add('pro',i,'🟠 '+t,ok,how));
- const devilData=[['惡魔入門','完成 1 條困難路線',done.filter(d=>routes[d].cat=='devil').length>=1],['完成第一條困難路線','完成 1 條困難路線',done.filter(d=>routes[d].cat=='devil').length>=1],['完成全部困難路線','完成 2 條困難路線',done.filter(d=>routes[d].cat=='devil').length>=2],['困難熱身 10 次','困難熱身 10 次',Object.entries(warmTimes).filter(([k])=>warms[k].cat=='devil').reduce((a,[,v])=>a+v,0)>=10],['困難熱身 30 次','困難熱身 30 次',Object.entries(warmTimes).filter(([k])=>warms[k].cat=='devil').reduce((a,[,v])=>a+v,0)>=30],['困難累積 500 下','困難熱身累積 500 下',Object.entries(warmCounts).filter(([k])=>warms[k].cat=='devil').reduce((a,[,v])=>a+v,0)>=500],['困難累積 2000 下','困難熱身累積 2000 下',Object.entries(warmCounts).filter(([k])=>warms[k].cat=='devil').reduce((a,[,v])=>a+v,0)>=2000],['升到 Lv.150','達到 Lv.150',getLevelInfo(xp).lv>=150],['升到 Lv.200','達到 Lv.200',getLevelInfo(xp).lv>=200],['XP 20000','累積 20000 XP',xp>=20000],['連簽 60 天','連簽 60 天',checkinData.maxStreak>=60],['連簽 100 天','連簽 100 天',checkinData.maxStreak>=100],['單次做 100 下','單一熱身累積 100 下',Math.max(0,...Object.values(warmCounts))>=100],['單次做 200 下','一次熱身做 200 下',records.some(r=>r.type=='warm'&&r.count>=200)],['惡魔征服者','完成全部困難路線',done.filter(d=>routes[d].cat=='devil').length>=2]];
+ const devilData=[['惡魔入門','完成 1 條困難路線',done.filter(d=>routes[d].cat=='devil').length>=1],['完成第一條困難路線','完成 1 條困難路線',done.filter(d=>routes[d].cat=='devil').length>=1],['完成全部困難路線','完成 2 條困難路線',done.filter(d=>routes[d].cat=='devil').length>=2],['困難熱身 10 次','困難熱身 10 次',Object.entries(warmTimes).filter(([k])=>warms[k]&&warms[k].cat=='devil').reduce((a,[,v])=>a+v,0)>=10],['困難熱身 30 次','困難熱身 30 次',Object.entries(warmTimes).filter(([k])=>warms[k]&&warms[k].cat=='devil').reduce((a,[,v])=>a+v,0)>=30],['困難累積 500 下','困難熱身累積 500 下',Object.entries(warmCounts).filter(([k])=>warms[k]&&warms[k].cat=='devil').reduce((a,[,v])=>a+v,0)>=500],['困難累積 2000 下','困難熱身累積 2000 下',Object.entries(warmCounts).filter(([k])=>warms[k]&&warms[k].cat=='devil').reduce((a,[,v])=>a+v,0)>=2000],['升到 Lv.150','達到 Lv.150',getLevelInfo(xp).lv>=150],['升到 Lv.200','達到 Lv.200',getLevelInfo(xp).lv>=200],['XP 20000','累積 20000 XP',xp>=20000],['連簽 60 天','連簽 60 天',checkinData.maxStreak>=60],['連簽 100 天','連簽 100 天',checkinData.maxStreak>=100],['單次做 100 下','單一熱身累積 100 下',Math.max(0,...Object.values(warmCounts))>=100],['單次做 200 下','一次熱身做 200 下',records.some(r=>r.type=='warm'&&r.count>=200)],['惡魔征服者','完成全部困難路線',done.filter(d=>routes[d].cat=='devil').length>=2]];
  devilData.forEach(([t,how,ok],i)=>add('devil',i,'🔴 '+t,ok,how));
  const hiddenNames=['深夜跑者','清晨跑者','雨後跑者','一次做晒 10 種熱身','同一條路線做 5 次','同一熱身做 20 次','半夜簽到','連續 7 日每日任務','改名 3 次','換頭像 3 次','收藏又取消收藏','目標又刪目標','連續完成 3 條路線','一日完成 3 次熱身','一周完成 10 次熱身','凌晨 0 點簽到','第一次失敗後再試','連續 3 日簽到又斷','XP 剛好 888','做滿 1000 下後再做','睇咗 20 次路線詳情','㩒咗 100 次按鈕','收藏全部路線圖','神秘訪客','真正的堅持者'];
  hiddenNames.forEach((t,i)=>{let ok=false;if(i==3)ok=Object.keys(warmTimes).length>=10;if(i==4)ok=Math.max(0,...Object.values(routeCounts))>=5;if(i==5)ok=Math.max(0,...Object.values(warmTimes))>=20;if(i==20)ok=Object.values(views).reduce((a,b)=>a+b,0)>=20;if(i==24)ok=checkinData.total>=50;add('hidden',i,'❓ ???',ok,'隱藏成就，完成方法保密');});
  const godData=[['神人 · Lv.300',300],['神人 · Lv.400',400],['神人 · Lv.500',500],['神人 · Lv.600',600],['神人 · Lv.700',700],['神人 · Lv.800',800],['神人 · Lv.900',900],['神人 · Lv.1000',1000],['神人 · XP 100000',100000]];
  godData.forEach(([t,need],i)=>{let ok=i==8?xp>=100000:getLevelInfo(xp).lv>=need;add('god',i,'✨ '+t,ok,i==8?'累積 100000 XP':'達到 Lv.'+need);});
- add('food',0,'🍫 巧克力大師',chocoGot,'喺網站某個角落搵到巧克力');
- add('food',1,'🧁 馬卡龍大師',macaronGot,'喺網站最底搵到馬卡龍');
- return list;
+ add('food',0,'🍫 巧克力大師',chocoGot,'喺網站某個角落搵到巧克力');add('food',1,'🧁 馬卡龍大師',macaronGot,'喺網站最底搵到馬卡龍');return list;
 }
-function fixEquipped(){
- if(!equippedTitle) return;
- if(/^[🟢🟠🔴✨🍫🧁❓🔥⭐]/.test(equippedTitle)) return;
- const all=buildAchievements();
- const found=all.find(a=>a.title.endsWith(equippedTitle) || a.title.includes(equippedTitle));
- if(found){ equippedTitle=found.title; localStorage.setItem('run_equipped',equippedTitle); }
-}
+function fixEquipped(){ if(!equippedTitle) return; if(/^[🟢🟠🔴✨🍫🧁❓🔥⭐]/.test(equippedTitle)) return; const all=buildAchievements(); const found=all.find(a=>a.title.endsWith(equippedTitle) || a.title.includes(equippedTitle)); if(found){ equippedTitle=found.title; localStorage.setItem('run_equipped',equippedTitle); } }
 function getChoco(){if(chocoGot){alert('你已經攞咗巧克力成就啦！🍫');return;}chocoGot=true;localStorage.setItem('run_choco','1');addRecord('food','🍫 巧克力成就',0);saveAll();updateAll();alert('🍫 恭喜！獲得「巧克力大師」！');}
 function getMacaron(){if(macaronGot){alert('你已經攞咗馬卡龍成就啦！🧁');return;}macaronGot=true;localStorage.setItem('run_macaron','1');addRecord('food','🧁 馬卡龍成就',0);saveAll();updateAll();alert('🧁 恭喜！獲得「馬卡龍大師」！你搵到我啦！');}
 function addRecord(type,name,xpGain,count=0){records.unshift({type,name,xp:xpGain,count,time:new Date().toLocaleString()});if(records.length>500)records=records.slice(0,500);}
 function saveAll(){localStorage.setItem('run_xp',xp);localStorage.setItem('run_done',JSON.stringify(done));localStorage.setItem('run_goals',JSON.stringify(goals));localStorage.setItem('run_views',JSON.stringify(views));localStorage.setItem('run_checkin',JSON.stringify(checkinData));localStorage.setItem('run_photos',JSON.stringify(photos));localStorage.setItem('run_warmCounts',JSON.stringify(warmCounts));localStorage.setItem('run_warmTimes',JSON.stringify(warmTimes));localStorage.setItem('run_routeCounts',JSON.stringify(routeCounts));localStorage.setItem('run_records',JSON.stringify(records));localStorage.setItem('run_dailyClaim',dailyClaim);localStorage.setItem('run_weeklyClaim',weeklyClaim);localStorage.setItem('run_dailyDone',JSON.stringify(dailyDone));localStorage.setItem('run_weeklyDone',JSON.stringify(weeklyDone));localStorage.setItem('run_equipped',equippedTitle);localStorage.setItem('run_battle',JSON.stringify(battleStats));localStorage.setItem('run_bots',JSON.stringify(bots));localStorage.setItem('run_botWeek',botWeek);localStorage.setItem('run_shop',JSON.stringify(ownedShop));}
 function resetDailyWeekly(){const today=new Date().toDateString();if(dailyDone.date!==today)dailyDone={date:today,warm:0};const now=new Date();const weekKey=`${now.getFullYear()}-W${Math.ceil(now.getDate()/7)}-${now.getMonth()}`;if(weeklyDone.week!==weekKey)weeklyDone={week:weekKey,warm:0,route:0};}
-const botFirstNames=['阿','小','大','老','新','超','快','勁','星','月','阿May','阿Kit','阿Yan','阿Lok','阿Hin','阿Wing','阿Joe','阿Sam','阿Bo','阿Chun','阿Lam','阿Fai','阿Man','阿Yu','阿Ka','阿Po','阿Ting','阿Sze','阿Hei','阿Nga','阿Yee','阿Kei','阿Wai','阿Ho','阿Fung','阿Long','阿Chung','阿Chi','阿Ming','阿Kwok','阿Kin','阿Sing','阿Wong','阿Lee','阿Cheung','阿Ng','阿Choi','阿Ho','阿Yip','阿Lam','阿Tsang','阿Yau','阿So','阿Kwan','阿Cheng','阿Lai','阿Wan','阿Shum','阿Tong','阿Chow','阿Ko','阿Leung','阿Hui','阿Tang','阿Yeung','阿Yuen','阿Mak','阿Shek','阿Tse','阿To','阿Yiu','阿Chan','阿Fung','阿Lau'];
+let musicOn=false;
+function toggleMusic(){ const a=document.getElementById('bgMusic'); if(!musicOn){ a.play().catch(()=>alert('瀏覽器要你先㩒一下先播到，再㩒一次')); musicOn=true; document.getElementById('musicBtn').textContent='🔊'; } else{ a.pause(); musicOn=false; document.getElementById('musicBtn').textContent='🎵'; } }
+const botFirstNames=['阿','小','大','老','新','超','快','勁','星','月','阿May','阿Kit','阿Yan','阿Lok','阿Hin','阿Wing','阿Joe','阿Sam','阿Bo','阿Chun','阿Lam','阿Fai','阿Man','阿Yu','阿Ka','阿Po','阿Ting','阿Sze','阿Hei','阿Nga','阿Yee','阿Kei','阿Wai','阿Ho','阿Fung','阿Long','阿Chung','阿Chi','阿Ming','阿Kwok','阿Kin','阿Sing','阿Wong','阿Lee','阿Cheung','阿Ng','阿Choi','阿Yip','阿Tsang','阿Yau','阿So','阿Kwan','阿Cheng','阿Lai','阿Wan','阿Shum','阿Tong','阿Chow','阿Ko','阿Leung','阿Hui','阿Tang','阿Yeung','阿Yuen','阿Mak','阿Shek','阿Tse','阿To','阿Yiu','阿Chan','阿Lau'];
 const botLastNames=['跑','Runner','飛','閃','疾風','旋風','光速','獵豹','追風','晨跑','夜跑','山跑','海跑','快腳','鐵腳','神腿','飛人','小飛','小跑','小勁','小星','小月','跑者','RunnerHK','HKRunner','跑神','跑王','跑后','跑手','運動員','健身仔','健身女','跑步仔','跑步女'];
 const botTitles=['','🍫 巧克力大師','🧁 馬卡龍大師','🟢 第一步','🟢 跑出第一條','🔴 惡魔征服者','✨ 神人','🟠 高手','🟢 大師','✨ 傳說'];
-// 合理化：Lv 越高，勝利越多、連勝越合理、加入越早
-function botStatsForLevel(lv){
- const wins=Math.max(1, Math.floor(lv*0.8 + lv*0.3*Math.random()));
- const streak=Math.min(wins, Math.floor(3 + lv/80 + Math.random()*8));
- const year= lv>=800?2024: lv>=500?2024: lv>=200?2025: 2025;
- const month= lv>=800? 1+Math.floor(Math.random()*3): 1+Math.floor(Math.random()*12);
- const day=1+Math.floor(Math.random()*28);
- return {wins, streak, joined:`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`};
-}
+function botStatsForLevel(lv){ const wins=Math.max(1, Math.floor(lv*0.8 + lv*0.3*Math.random())); const streak=Math.min(wins, Math.floor(3 + lv/80 + Math.random()*8)); const year= lv>=800?2024:2025; const month=1+Math.floor(Math.random()*12); const day=1+Math.floor(Math.random()*28); return {wins, streak, joined:`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`}; }
 function initBots(){
- if(bots){
- // 馬卡龍要係第一：如果舊資料第一唔係馬卡龍，強制將馬卡龍推上第一
- bots.forEach(b=>{ b.lv=getLevelInfo(b.xp).lv; if(!b.wins){ const s=botStatsForLevel(b.lv); b.wins=s.wins; b.streak=s.streak; b.joined=s.joined; } });
- // 確保馬卡龍存在且係最高
- let macaron=bots.find(b=>b.name.includes('馬卡龍'));
- if(!macaron){
- const macXp=xpForLevel(985)+Math.floor(Math.random()*5000);
- macaron={name:'🧁 馬卡龍', xp:macXp, lv:985, title:'🧁 馬卡龍大師',...botStatsForLevel(985), joined:'2024-01-01'};
- bots.push(macaron);
- } else {
- // 馬卡龍 XP 要夠高做第一
- const maxXp=Math.max(...bots.map(b=>b.xp));
- if(macaron.xp < maxXp){ macaron.xp = maxXp + 1000 + Math.floor(Math.random()*5000); macaron.lv=getLevelInfo(macaron.xp).lv; }
- }
- bots.sort((a,b)=>b.xp-a.xp);
- return;
- }
- bots=[];
- const macXp=xpForLevel(985)+Math.floor(Math.random()*5000);
- bots.push({name:'🧁 馬卡龍', xp:macXp, lv:985, title:'🧁 馬卡龍大師',...botStatsForLevel(985), joined:'2024-01-01'});
- const chocoXp=xpForLevel(963)+Math.floor(Math.random()*5000);
- bots.push({name:'🍫 巧克力', xp:chocoXp, lv:963, title:'🍫 巧克力大師',...botStatsForLevel(963), joined:'2024-01-02'});
- const used=new Set(['🧁 馬卡龍','🍫 巧克力']);
- for(let i=2;i<1000;i++){ let name=''; let tries=0; while(tries<20){const n=botFirstNames[Math.floor(Math.random()*botFirstNames.length)]+botLastNames[Math.floor(Math.random()*botLastNames.length)]+(Math.random()<0.3?Math.floor(Math.random()*99):''); if(!used.has(n)){name=n;used.add(n);break;} tries++;} if(!name) name='跑者'+i; const lv=Math.max(1, Math.floor(962*Math.pow(1-i/1000,1.2))+Math.floor(Math.random()*5)); const total=xpForLevel(lv)+Math.floor(Math.random()*levelNeeds()[lv]); const title=Math.random()<0.3?botTitles[Math.floor(Math.random()*botTitles.length)]:''; const s=botStatsForLevel(lv); bots.push({name,xp:total,lv,title,wins:s.wins,streak:s.streak,joined:s.joined}); }
- bots.sort((a,b)=>b.xp-a.xp); botWeek=new Date().toDateString(); saveAll();
+ if(bots){ bots.forEach(b=>{ b.lv=getLevelInfo(b.xp).lv; if(!b.wins){ const s=botStatsForLevel(b.lv); b.wins=s.wins; b.streak=s.streak; b.joined=s.joined; } }); let macaron=bots.find(b=>b.name.includes('馬卡龍')); if(!macaron){ const macXp=xpForLevel(985)+Math.floor(Math.random()*5000); macaron={name:'🧁 馬卡龍', xp:macXp, lv:985, title:'🧁 馬卡龍大師',...botStatsForLevel(985), joined:'2024-01-01'}; bots.push(macaron); } else { const maxXp=Math.max(...bots.map(b=>b.xp)); if(macaron.xp < maxXp){ macaron.xp = maxXp + 1000 + Math.floor(Math.random()*5000); macaron.lv=getLevelInfo(macaron.xp).lv; } } bots.sort((a,b)=>b.xp-a.xp); return; }
+ bots=[]; const macXp=xpForLevel(985)+Math.floor(Math.random()*5000); bots.push({name:'🧁 馬卡龍', xp:macXp, lv:985, title:'🧁 馬卡龍大師',...botStatsForLevel(985), joined:'2024-01-01'}); const chocoXp=xpForLevel(963)+Math.floor(Math.random()*5000); bots.push({name:'🍫 巧克力', xp:chocoXp, lv:963, title:'🍫 巧克力大師',...botStatsForLevel(963), joined:'2024-01-02'}); const used=new Set(['🧁 馬卡龍','🍫 巧克力']); for(let i=2;i<1000;i++){ let name=''; let tries=0; while(tries<20){const n=botFirstNames[Math.floor(Math.random()*botFirstNames.length)]+botLastNames[Math.floor(Math.random()*botLastNames.length)]+(Math.random()<0.3?Math.floor(Math.random()*99):''); if(!used.has(n)){name=n;used.add(n);break;} tries++;} if(!name) name='跑者'+i; const lv=Math.max(1, Math.floor(962*Math.pow(1-i/1000,1.2))+Math.floor(Math.random()*5)); const total=xpForLevel(lv)+Math.floor(Math.random()*levelNeeds()[lv]); const title=Math.random()<0.3?botTitles[Math.floor(Math.random()*botTitles.length)]:''; const s=botStatsForLevel(lv); bots.push({name,xp:total,lv,title,wins:s.wins,streak:s.streak,joined:s.joined}); } bots.sort((a,b)=>b.xp-a.xp); botWeek=new Date().toDateString(); saveAll();
 }
-function weeklyBotUpdate(){ if(!bots) initBots(); bots.forEach(b=>{const gain=100+Math.floor(Math.random()*901); b.xp+=gain; b.lv=getLevelInfo(b.xp).lv; const s=botStatsForLevel(b.lv); // 勝利會隨住 XP 升而升，唔會亂跳
- b.wins=Math.max(b.wins, s.wins-10); }); bots.sort((a,b)=>b.xp-a.xp); botWeek=new Date().toDateString(); saveAll(); renderRank(); }
-function forceWeeklyBotUpdate(){ weeklyBotUpdate(); alert('已模擬下星期：所有人隨機 +100~1000 XP，排名已更新，馬卡龍都可能會跌！'); }
+function weeklyBotUpdate(){ if(!bots) initBots(); bots.forEach(b=>{const gain=100+Math.floor(Math.random()*901); b.xp+=gain; b.lv=getLevelInfo(b.xp).lv; const s=botStatsForLevel(b.lv); b.wins=Math.max(b.wins, s.wins-10); }); bots.sort((a,b)=>b.xp-a.xp); botWeek=new Date().toDateString(); saveAll(); renderRank(); }
+function forceWeeklyBotUpdate(){ weeklyBotUpdate(); alert('已模擬下星期：所有人隨機 +100~1000 XP，排名已更新！'); }
 function formatRankName(name,title){ if(title) return `${name} · ${title}`; return name; }
-function renderRank(){
- initBots();
- document.getElementById('rankWeek').textContent=botWeek||'未更新';
- let html=bots.slice(0,100).map((b,i)=>{
- const rank=i+1;
- let prefix='';
- if(rank==1) prefix='🥇 ';
- else if(rank==2) prefix='🥈 ';
- else if(rank==3) prefix='🥉 ';
- else prefix=`排行${rank}· `;
- const leftText = prefix + formatRankName(b.name, b.title);
- return `<div class="rank-row"><div><span class="rank-name" onclick="openPlayer(${i})">${leftText}</span></div><div>Lv${b.lv}</div></div>`;
- }).join('');
- html+=`<p style="text-align:center;color:#999;margin:10px 0">... 其餘 900 人省略，拉落最底睇自己...</p>`;
- document.getElementById('rankList').innerHTML=html;
- const myLv=getLevelInfo(xp).lv; const above=bots.filter(b=>b.xp>xp).length; const myRank=above+1;
- let myPrefix=''; if(myRank==1) myPrefix='🥇 '; else if(myRank==2) myPrefix='🥈 '; else if(myRank==3) myPrefix='🥉 '; else myPrefix=`排行${myRank}· `;
- document.getElementById('myRank').innerHTML=`<div class="rank-row me"><div><span class="rank-name" onclick="openMyPlayer()">${myPrefix}${formatRankName(playerName, equippedTitle)}</span></div><div>Lv${myLv}</div></div><p style="font-size:13px;color:#666;margin-top:8px">你排喺 ${myRank} / 1001</p>`;
-}
-function openPlayer(idx){
- const b=bots[idx]; if(!b) return;
- const rank=idx+1;
- document.getElementById('playerNameTitle').textContent=`${rank<=3?['🥇','🥈','🥉'][rank-1]:''} ${b.name}`;
- document.getElementById('playerDetail').innerHTML=`
- <div>🏆 排行：${rank}</div>
- <div>⭐ 等級：Lv.${b.lv}</div>
- <div>💎 XP：${fmtXP(b.xp)} XP</div>
- <div>👑 佩戴稱號：${b.title||'（未佩戴）'}</div>
- <div>⚔️ 對戰勝利：${b.wins||0} 次</div>
- <div>🔥 連勝：${b.streak||0} 次</div>
- <div>📅 加入日期：${b.joined||'未知'}</div>
- <div>🔥 簽到：${Math.min(365, Math.floor(b.lv*0.5))} 次</div>
- <div>🏃 已完成路線：${Math.min(20, Math.floor(b.lv/50))} / 20</div>`;
- document.getElementById('playerModal').classList.add('open');
-}
-function openMyPlayer(){
- const myLv=getLevelInfo(xp).lv; const above=bots.filter(b=>b.xp>xp).length; const myRank=above+1;
- document.getElementById('playerNameTitle').textContent=`👤 ${displayName()}`;
- document.getElementById('playerDetail').innerHTML=`<div>🏆 排行：${myRank}</div><div>⭐ 等級：Lv.${myLv}</div><div>💎 XP：${fmtXP(xp)} XP</div><div>👑 佩戴稱號：${equippedTitle||'（未佩戴）'}</div><div>⚔️ 對戰：勝 ${battleStats.win} · 負 ${battleStats.lose}</div><div>🔥 連勝：${battleStats.streak} · 最高 ${battleStats.max}</div><div>📅 簽到：${checkinData.total} 次 · 連簽 ${checkinData.streak} 天 · 最高 ${checkinData.maxStreak} 天</div><div>🏃 路線：${done.length} / 20 · 熱身 ${Object.values(warmTimes).reduce((a,b)=>a+b,0)} 次</div>`;
- document.getElementById('playerModal').classList.add('open');
-}
+function renderRank(){ initBots(); document.getElementById('rankWeek').textContent=botWeek||'未更新'; let html=bots.slice(0,100).map((b,i)=>{ const rank=i+1; let prefix=''; if(rank==1) prefix='🥇 '; else if(rank==2) prefix='🥈 '; else if(rank==3) prefix='🥉 '; else prefix=`排行${rank}· `; const leftText = prefix + formatRankName(b.name, b.title); return `<div class="rank-row"><div><span class="rank-name" onclick="openPlayer(${i})">${leftText}</span></div><div>Lv${b.lv}</div></div>`; }).join(''); html+=`<p style="text-align:center;color:#999;margin:10px 0">... 其餘 900 人省略，拉落最底睇自己...</p>`; document.getElementById('rankList').innerHTML=html; const myLv=getLevelInfo(xp).lv; const above=bots.filter(b=>b.xp>xp).length; const myRank=above+1; let myPrefix=''; if(myRank==1) myPrefix='🥇 '; else if(myRank==2) myPrefix='🥈 '; else if(myRank==3) myPrefix='🥉 '; else myPrefix=`排行${myRank}· `; document.getElementById('myRank').innerHTML=`<div class="rank-row me"><div><span class="rank-name" onclick="openMyPlayer()">${myPrefix}${formatRankName(playerName, equippedTitle)}</span></div><div>Lv${myLv}</div></div><p style="font-size:13px;color:#666;margin-top:8px">你排喺 ${myRank} / 1001</p>`; }
+function openPlayer(idx){ const b=bots[idx]; if(!b) return; const rank=idx+1; document.getElementById('playerNameTitle').textContent=`${rank<=3?['🥇','🥈','🥉'][rank-1]:''} ${b.name}`; document.getElementById('playerDetail').innerHTML=`<div>🏆 排行：${rank}</div><div>⭐ 等級：Lv.${b.lv}</div><div>💎 XP：${fmtXP(b.xp)} XP</div><div>👑 佩戴稱號：${b.title||'（未佩戴）'}</div><div>⚔️ 對戰勝利：${b.wins||0} 次</div><div>🔥 連勝：${b.streak||0} 次</div><div>📅 加入日期：${b.joined||'未知'}</div><div>🔥 簽到：${Math.min(365, Math.floor(b.lv*0.5))} 次</div><div>🏃 已完成路線：${Math.min(20, Math.floor(b.lv/50))} / 20</div>`; document.getElementById('playerModal').classList.add('open'); }
+function openMyPlayer(){ const myLv=getLevelInfo(xp).lv; const above=bots.filter(b=>b.xp>xp).length; const myRank=above+1; document.getElementById('playerNameTitle').textContent=`👤 ${displayName()}`; document.getElementById('playerDetail').innerHTML=`<div>🏆 排行：${myRank}</div><div>⭐ 等級：Lv.${myLv}</div><div>💎 XP：${fmtXP(xp)} XP</div><div>👑 佩戴稱號：${equippedTitle||'（未佩戴）'}</div><div>⚔️ 對戰：勝 ${battleStats.win} · 負 ${battleStats.lose}</div><div>🔥 連勝：${battleStats.streak} · 最高 ${battleStats.max}</div><div>📅 簽到：${checkinData.total} 次 · 連簽 ${checkinData.streak} 天 · 最高 ${checkinData.maxStreak} 天</div><div>🏃 路線：${done.length} / 20 · 熱身 ${Object.values(warmTimes).reduce((a,b)=>a+b,0)} 次</div>`; document.getElementById('playerModal').classList.add('open'); }
 function closePlayer(){document.getElementById('playerModal').classList.remove('open');}
 function showPage(name){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');window.scrollTo(0,0);if(name=='records')renderRecords();if(name=='rank')renderRank();if(name=='battle')renderBattle();if(name=='checkin')renderCheckin();if(name=='shop')renderShop();}
 function goHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='flex';updateHomeBg();}
 function updateHomeBg(){const fav=photos.find(p=>p.fav);document.getElementById('homeBg').src=fav?fav.src:'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1600&q=80';}
-function renderCheckin(){
- const now=new Date(); const y=now.getFullYear(), m=now.getMonth(); const daysInMonth=new Date(y,m+1,0).getDate(); const today=now.getDate();
- document.getElementById('checkinMonthLabel').textContent=`${y} 年 ${m+1} 月 · 共 ${daysInMonth} 日`;
- let html='';
- for(let d=1; d<=daysInMonth; d++){
- const dateStr=new Date(y,m,d).toDateString();
- const signed=checkinData.days.includes(dateStr);
- const isToday=d===today; const isPast=d<today;
- let cls='check-cell'; if(isToday) cls+=' today'; if(signed) cls+=' done'; else if(isPast) cls+=' miss';
- let status='';
- if(signed) status='✅ 已簽到';
- else if(isPast) status='❌ 沒簽到';
- else if(isToday) status='⏳ 今日未簽到';
- else status='🔜 未到';
- html+=`<div class="${cls}"><div class="day">Day ${d}</div><div class="st">${status}</div></div>`;
- }
- document.getElementById('checkinGrid').innerHTML=html;
- const signedToday=checkinData.days.includes(now.toDateString());
- document.getElementById('checkinText').textContent=signedToday?'✅ 今日已簽到，明日再嚟！':'今日未簽到';
- document.getElementById('checkinHint').textContent=`本月已簽到 ${checkinData.days.filter(d=>{const dt=new Date(d);return dt.getFullYear()==y&&dt.getMonth()==m}).length} / ${daysInMonth} 日`;
- document.getElementById('checkinBtn').textContent=signedToday?'✅ 已簽到':'📅 今日簽到 +10 XP'; document.getElementById('checkinBtn').disabled=signedToday;
-}
-function renderShop(){
- document.getElementById('shopXP').textContent=fmtXP(xp)+' XP';
- document.getElementById('shopList').innerHTML=shopItems.map(it=>{
- const owned=ownedShop.includes(it.id);
- return `<div class="shop-item"><div><b>${it.name}</b><div style="font-size:13px;color:#666">${it.desc}</div><div style="font-weight:bold;color:#FF5A1F;margin-top:4px">${fmtXP(it.price)} XP</div></div><button class="btn ${owned?'btn-grey':'btn-orange'}" onclick="buyShop('${it.id}')">${owned?'✅ 已擁有':'🛒 購買'}</button></div>`;
- }).join('');
-}
-function buyShop(id){
- const it=shopItems.find(x=>x.id===id); if(!it) return;
- if(ownedShop.includes(id)) return alert('已經買咗啦！');
- if(xp < it.price) return alert(`XP 唔夠！需要 ${fmtXP(it.price)} XP，你而家得 ${fmtXP(xp)} XP`);
- xp-=it.price; ownedShop.push(id); addRecord('food',`🛒 商店購買：${it.name}`, -it.price); saveAll(); updateAll(); renderShop(); alert(`🎉 已購買 ${it.name}！扣除 ${fmtXP(it.price)} XP`);
-}
-function updateAll(){
- fixEquipped();
- resetDailyWeekly(); initBots();
- const L=getLevelInfo(xp);
- // 修復重點：名稱後面稱號要顯示，唔好俾其他嘢覆蓋
- const fullName=displayName();
- document.getElementById('profileName').textContent=fullName;
- document.getElementById('profileLevel').textContent=`Lv.${L.lv} · ${fmtXP(xp)} XP`;
- document.getElementById('profileStage').textContent=getStage(L.lv);
- document.getElementById('profileStageTop').textContent=`挑戰者階段 · Lv.${L.lv}`;
- document.getElementById('profileStats').textContent=`已完成 ${done.length} / ${routes.length} 條路線 · 熱身 ${Object.values(warmTimes).reduce((a,b)=>a+b,0)} 次`;
- document.getElementById('avatar').innerHTML=avatarImg?`<img src="${avatarImg}">`:playerName.slice(0,1);
- document.getElementById('homeAvatar').innerHTML=avatarImg?`<img src="${avatarImg}" style="width:26px;height:26px;border-radius:50%;object-fit:cover">`:`<span class="miniAvatar">${playerName.slice(0,1)}</span>`;
- document.getElementById('homeName').textContent=fullName;
- document.getElementById('streakNow').textContent=`🔥 連簽：${checkinData.streak} 天`;
- document.getElementById('streakMax').textContent=`🏆 最高連簽：${checkinData.maxStreak||0} 天`;
- document.getElementById('totalCheck').textContent=`📅 總簽到：${checkinData.total} 次`;
- const pct=Math.min(100,Math.round(L.xpInLevel/L.need*100));
- document.getElementById('levelBar').style.width=pct+'%';
- document.getElementById('levelProgressText').textContent=`Lv.${L.lv} 進度：${fmtXP(L.xpInLevel)} / ${fmtXP(L.need)} XP`;
- document.getElementById('levelProgressPct').textContent=pct+'%';
- document.getElementById('levelNext').textContent= L.lv>=1000?'已經滿級！你係神人！':`再有 ${fmtXP(L.need - L.xpInLevel)} XP 就升到 Lv.${L.lv+1}`;
- const gl=document.getElementById('goalList');
- if(!Object.keys(goals).length) gl.innerHTML='<p style="color:#999">仲未有目標</p>';
- else gl.innerHTML=Object.keys(goals).map(k=>{const isWarm=k.startsWith('w');const item=isWarm?warms[parseInt(k.slice(1))]:routes[parseInt(k)];return `<div class="card"><div class="card-body" style="display:flex;justify-content:space-between;align-items:center"><div><b>🎯 ${item.title}</b><div style="color:#666;font-size:14px">${goals[k].date||''} ${goals[k].note||''}</div></div><button class="btn btn-grey" onclick="removeGoal('${k}')">刪除</button></div></div>`}).join('');
- document.getElementById('dailyTask').innerHTML=`今日完成 <b>1 個熱身</b> 就可以領取`;
- const today=new Date().toDateString();
- document.getElementById('dailyProgress').textContent=`今日已完成熱身：${dailyDone.warm} / 1 · ${dailyClaim===today?'✅ 已領取':'未領取'}`;
- document.getElementById('weeklyTask').innerHTML=`本周完成 <b>5 個熱身 + 1 條跑步徑</b>`;
- document.getElementById('weeklyProgress').textContent=`本周：熱身 ${weeklyDone.warm} / 5 · 跑步徑 ${weeklyDone.route} / 1 · ${weeklyClaim===weeklyDone.week?'✅ 已領取':'未領取'}`;
- const all=buildAchievements(); const unlocked=all.filter(a=>a.ok).length;
- document.getElementById('achCount').textContent=`${unlocked} / ${all.length}`;
- // 已獲得排前面
- const renderCat=(cat,el,title)=>{ let arr=all.filter(a=>a.cat===cat); arr.sort((a,b)=>(b.ok-a.ok)); document.getElementById(el).innerHTML=`<div class="cat-title">${title} (${arr.filter(a=>a.ok).length}/${arr.length})</div>`+arr.map(a=>{ const label=a.cat=='hidden'?'❓ ???':a.title; const cls=a.ok?'':'lock'; const extra=a.ok&&equippedTitle===a.title?' 👑佩戴中':''; return `<span class="badge ${cls}" onclick="openAch('${a.cat}',${a.idx})">${label} ${a.ok?'✅':'🔒'}${extra}</span>`; }).join(''); };
- renderCat('normal','achNormal','🟢 普通成就 · 30'); renderCat('pro','achPro','🟠 高手成就 · 20'); renderCat('devil','achDevil','🔴 困難成就 · 15'); renderCat('hidden','achHidden','❓ 隱藏成就 · 25'); renderCat('god','achGod','✨ 神人成就 · 9'); renderCat('food','achFood','🍽️ 美食成就 · 2');
- let maxWarmIdx=-1,maxWarmVal=0;Object.entries(warmTimes).forEach(([k,v])=>{if(v>maxWarmVal){maxWarmVal=v;maxWarmIdx=k;}});
- let maxRouteIdx=-1,maxRouteVal=0;Object.entries(routeCounts).forEach(([k,v])=>{if(v>maxRouteVal){maxRouteVal=v;maxRouteIdx=k;}});
- document.getElementById('mostBox').innerHTML=`<div>🔥 熱身最多：${maxWarmIdx>=0?`<b>${warms[maxWarmIdx].title}</b> · 完成 ${maxWarmVal} 次 · 累積 ${warmCounts[maxWarmIdx]||0} 下`:'未有紀錄'}</div><div style="margin-top:6px">🏃 跑步徑最多：${maxRouteIdx>=0?`<b>${routes[maxRouteIdx].title}</b> · 完成 ${maxRouteVal} 次`:'未有紀錄'}</div>`;
- renderPhotos();updateHomeBg();renderRoutes();renderWarm();renderBattle();renderCheckin();
-}
+function renderCheckin(){ const now=new Date(); const y=now.getFullYear(), m=now.getMonth(); const daysInMonth=new Date(y,m+1,0).getDate(); const today=now.getDate(); document.getElementById('checkinMonthLabel').textContent=`${y} 年 ${m+1} 月 · 共 ${daysInMonth} 日`; let html=''; for(let d=1; d<=daysInMonth; d++){ const dateStr=new Date(y,m,d).toDateString(); const signed=checkinData.days.includes(dateStr); const isToday=d===today; const isPast=d<today; let cls='check-cell'; if(isToday) cls+=' today'; if(signed) cls+=' done'; else if(isPast) cls+=' miss'; let status=''; if(signed) status='✅ 已簽到'; else if(isPast) status='❌ 沒簽到'; else if(isToday) status='⏳ 今日未簽到'; else status='🔜 未到'; html+=`<div class="${cls}"><div class="day">Day ${d}</div><div class="st">${status}</div></div>`; } document.getElementById('checkinGrid').innerHTML=html; const signedToday=checkinData.days.includes(now.toDateString()); document.getElementById('checkinText').textContent=signedToday?'✅ 今日已簽到，明日再嚟！':'今日未簽到'; document.getElementById('checkinHint').textContent=`本月已簽到 ${checkinData.days.filter(d=>{const dt=new Date(d);return dt.getFullYear()==y&&dt.getMonth()==m}).length} / ${daysInMonth} 日`; document.getElementById('checkinBtn').textContent=signedToday?'✅ 已簽到':'📅 今日簽到 +10 XP'; document.getElementById('checkinBtn').disabled=signedToday; }
+function renderShop(){ document.getElementById('shopXP').textContent=fmtXP(xp)+' XP'; document.getElementById('shopList').innerHTML=shopItems.map(it=>{ const owned=ownedShop.includes(it.id); return `<div class="shop-item"><div><b>${it.name}</b><div style="font-size:13px;color:#666">${it.desc}</div><div style="font-weight:bold;color:#FF5A1F;margin-top:4px">${fmtXP(it.price)} XP</div></div><button class="btn ${owned?'btn-grey':'btn-orange'}" onclick="buyShop('${it.id}')">${owned?'✅ 已擁有':'🛒 購買'}</button></div>`; }).join(''); }
+function buyShop(id){ const it=shopItems.find(x=>x.id===id); if(!it) return; if(ownedShop.includes(id)) return alert('已經買咗啦！'); if(xp < it.price) return alert(`XP 唔夠！需要 ${fmtXP(it.price)} XP，你而家得 ${fmtXP(xp)} XP`); xp-=it.price; ownedShop.push(id); addRecord('food',`🛒 商店購買：${it.name}`, -it.price); saveAll(); updateAll(); renderShop(); alert(`🎉 已購買 ${it.name}！扣除 ${fmtXP(it.price)} XP`); }
+function updateAll(){ fixEquipped(); resetDailyWeekly(); initBots(); const L=getLevelInfo(xp); const fullName=displayName(); document.getElementById('profileName').textContent=fullName; document.getElementById('profileLevel').textContent=`Lv.${L.lv} · ${fmtXP(xp)} XP`; document.getElementById('profileStage').textContent=getStage(L.lv); document.getElementById('profileStageTop').textContent=`挑戰者階段 · Lv.${L.lv}`; document.getElementById('profileStats').textContent=`已完成 ${done.length} / ${routes.length} 條路線 · 熱身 ${Object.values(warmTimes).reduce((a,b)=>a+b,0)} 次`; document.getElementById('avatar').innerHTML=avatarImg?`<img src="${avatarImg}">`:playerName.slice(0,1); document.getElementById('homeAvatar').innerHTML=avatarImg?`<img src="${avatarImg}" style="width:26px;height:26px;border-radius:50%;object-fit:cover">`:`<span class="miniAvatar">${playerName.slice(0,1)}</span>`; document.getElementById('homeName').textContent=fullName; document.getElementById('streakNow').textContent=`🔥 連簽：${checkinData.streak} 天`; document.getElementById('streakMax').textContent=`🏆 最高連簽：${checkinData.maxStreak||0} 天`; document.getElementById('totalCheck').textContent=`📅 總簽到：${checkinData.total} 次`; const pct=Math.min(100,Math.round(L.xpInLevel/L.need*100)); document.getElementById('levelBar').style.width=pct+'%'; document.getElementById('levelProgressText').textContent=`Lv.${L.lv} 進度：${fmtXP(L.xpInLevel)} / ${fmtXP(L.need)} XP`; document.getElementById('levelProgressPct').textContent=pct+'%'; document.getElementById('levelNext').textContent= L.lv>=1000?'已經滿級！你係神人！':`再有 ${fmtXP(L.need - L.xpInLevel)} XP 就升到 Lv.${L.lv+1}`; const gl=document.getElementById('goalList'); if(!Object.keys(goals).length) gl.innerHTML='<p style="color:#999">仲未有目標</p>'; else gl.innerHTML=Object.keys(goals).map(k=>{const isWarm=k.startsWith('w');const item=isWarm?warms[parseInt(k.slice(1))]:routes[parseInt(k)];return `<div class="card"><div class="card-body" style="display:flex;justify-content:space-between;align-items:center"><div><b>🎯 ${item.title}</b><div style="color:#666;font-size:14px">${goals[k].date||''} ${goals[k].note||''}</div></div><button class="btn btn-grey" onclick="removeGoal('${k}')">刪除</button></div></div>`}).join(''); document.getElementById('dailyTask').innerHTML=`今日完成 <b>1 個熱身</b> 就可以領取`; const today=new Date().toDateString(); document.getElementById('dailyProgress').textContent=`今日已完成熱身：${dailyDone.warm} / 1 · ${dailyClaim===today?'✅ 已領取':'未領取'}`; document.getElementById('weeklyTask').innerHTML=`本周完成 <b>5 個熱身 + 1 條跑步徑</b>`; document.getElementById('weeklyProgress').textContent=`本周：熱身 ${weeklyDone.warm} / 5 · 跑步徑 ${weeklyDone.route} / 1 · ${weeklyClaim===weeklyDone.week?'✅ 已領取':'未領取'}`; const all=buildAchievements(); const unlocked=all.filter(a=>a.ok).length; document.getElementById('achCount').textContent=`${unlocked} / ${all.length}`; const renderCat=(cat,el,title)=>{ let arr=all.filter(a=>a.cat===cat); arr.sort((a,b)=>(b.ok-a.ok)); document.getElementById(el).innerHTML=`<div class="cat-title">${title} (${arr.filter(a=>a.ok).length}/${arr.length})</div>`+arr.map(a=>{ const label=a.cat=='hidden'?'❓ ???':a.title; const cls=a.ok?'':'lock'; const extra=a.ok&&equippedTitle===a.title?' 👑佩戴中':''; return `<span class="badge ${cls}" onclick="openAch('${a.cat}',${a.idx})">${label} ${a.ok?'✅':'🔒'}${extra}</span>`; }).join(''); }; renderCat('normal','achNormal','🟢 普通成就 · 30'); renderCat('pro','achPro','🟠 高手成就 · 20'); renderCat('devil','achDevil','🔴 困難成就 · 15'); renderCat('hidden','achHidden','❓ 隱藏成就 · 25'); renderCat('god','achGod','✨ 神人成就 · 9'); renderCat('food','achFood','🍽️ 美食成就 · 2'); let maxWarmIdx=-1,maxWarmVal=0;Object.entries(warmTimes).forEach(([k,v])=>{if(v>maxWarmVal){maxWarmVal=v;maxWarmIdx=k;}}); let maxRouteIdx=-1,maxRouteVal=0;Object.entries(routeCounts).forEach(([k,v])=>{if(v>maxRouteVal){maxRouteVal=v;maxRouteIdx=k;}}); document.getElementById('mostBox').innerHTML=`<div>🔥 熱身最多：${maxWarmIdx>=0?`<b>${warms[maxWarmIdx].title}</b> · 完成 ${maxWarmVal} 次 · 累積 ${warmCounts[maxWarmIdx]||0} 下`:'未有紀錄'}</div><div style="margin-top:6px">🏃 跑步徑最多：${maxRouteIdx>=0?`<b>${routes[maxRouteIdx].title}</b> · 完成 ${maxRouteVal} 次`:'未有紀錄'}</div>`; renderPhotos();updateHomeBg();renderRoutes();renderWarm();renderSport();renderBattle();renderCheckin(); }
 function openAch(cat,idx){ const all=buildAchievements(); const a=all.find(x=>x.cat===cat&&x.idx===idx); if(!a) return; currentAch=a; document.getElementById('achModalTitle').textContent= cat=='hidden'?'❓ 隱藏成就':a.title; document.getElementById('achModalDesc').textContent= cat=='hidden'?'隱藏成就，完成方法保密，自己去探索啦！':'完成方法：'+a.how; document.getElementById('achModalStatus').textContent= a.ok?'✅ 已獲得':'🔒 未獲得'; document.getElementById('achEquipBtn').style.display= a.ok?'inline-block':'none'; document.getElementById('achUnequipBtn').style.display=(a.ok&&equippedTitle===a.title)?'inline-block':'none'; document.getElementById('achModal').classList.add('open'); }
 function closeAch(){document.getElementById('achModal').classList.remove('open');}
 function equipAch(){ if(!currentAch) return; equippedTitle=currentAch.title; saveAll(); updateAll(); closeAch(); alert(`✨ 已佩戴稱號：${playerName} · ${equippedTitle}`); }
@@ -434,10 +302,7 @@ function editName(){document.getElementById('nameInput').value=playerName;docume
 function closeName(){document.getElementById('nameModal').classList.remove('open');}
 function saveName(){const v=document.getElementById('nameInput').value.trim();if(!v)return;playerName=v;localStorage.setItem('run_name',v);closeName();updateAll();}
 function changeAvatar(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{avatarImg=e.target.result;localStorage.setItem('run_avatar',avatarImg);updateAll();alert('頭像已更換！');};r.readAsDataURL(f);}
-function doCheckin(){
- const now=new Date(); const today=now.toDateString(); if(checkinData.days.includes(today)) return;
- const yesterday=new Date(Date.now()-86400000).toDateString(); checkinData.streak=(checkinData.last===yesterday)?checkinData.streak+1:1; checkinData.maxStreak=Math.max(checkinData.maxStreak||0,checkinData.streak); checkinData.last=today; checkinData.total++; checkinData.days.push(today); xp+=10; addRecord('checkin','📅 每日簽到',10); saveAll(); updateAll(); alert(`📅 簽到成功！+10 XP，連續 ${checkinData.streak} 天`);
-}
+function doCheckin(){ const now=new Date(); const today=now.toDateString(); if(checkinData.days.includes(today)) return; const yesterday=new Date(Date.now()-86400000).toDateString(); checkinData.streak=(checkinData.last===yesterday)?checkinData.streak+1:1; checkinData.maxStreak=Math.max(checkinData.maxStreak||0,checkinData.streak); checkinData.last=today; checkinData.total++; checkinData.days.push(today); xp+=10; addRecord('checkin','📅 每日簽到',10); saveAll(); updateAll(); alert(`📅 簽到成功！+10 XP，連續 ${checkinData.streak} 天`); }
 function claimDaily(){resetDailyWeekly();const today=new Date().toDateString();if(dailyClaim===today)return alert('今日已經領取咗啦！');if(dailyDone.warm<1)return alert('未完成，請先去完成任務\n今日仲未完成 1 個熱身');xp+=100;dailyClaim=today;addRecord('task','📋 每日任務',100);saveAll();updateAll();alert('🎉 每日任務完成！+100 XP');}
 function claimWeekly(){resetDailyWeekly();if(weeklyClaim===weeklyDone.week)return alert('本周已經領取咗啦！');if(weeklyDone.warm<5||weeklyDone.route<1)return alert(`未完成，請先去完成任務\n本周：熱身 ${weeklyDone.warm}/5 · 跑步徑 ${weeklyDone.route}/1`);xp+=1000;weeklyClaim=weeklyDone.week;addRecord('task','📋 每周任務',1000);saveAll();updateAll();alert('🎉 每周任務完成！+1000 XP');}
 let resetStep=0;function startReset(){resetStep=1;document.getElementById('resetStep').textContent=resetStep;document.getElementById('resetModal').classList.add('open');}
@@ -454,85 +319,33 @@ function closeGoal(){document.getElementById('goalModal').classList.remove('open
 function saveGoal(){goals[current]={date:document.getElementById('goalDate').value,note:document.getElementById('goalNote').value};saveAll();closeGoal();updateAll();alert('🎯 已加到目標區！');}
 function removeGoal(k){delete goals[k];saveAll();updateAll();}
 function renderWarm(){document.getElementById('warmGrid').innerHTML=warms.map((w,i)=>`<div class="card" onclick="openWarm(${i})"><img src="${w.img}"><div class="card-body"><span class="tag ${tagMap[w.cat][1]}">${tagMap[w.cat][0]} · 每下 ${w.per} XP</span><h3 style="margin:8px 0">${w.title}</h3><p style="color:#666;font-size:14px">${w.desc}</p><p style="color:#666;font-size:13px">已完成 ${warmTimes[i]||0} 次 · 累積 ${warmCounts[i]||0} 下</p><p style="color:#FF5A1F;font-weight:bold;margin-top:8px">觀看更多資訊 →</p></div></div>`).join('');}
+function renderSport(){ const el=document.getElementById('sportGrid'); if(!el) return; el.innerHTML=sports.map((w,i)=>`<div class="card" onclick="openWarmSport(${i})"><img src="${w.img}"><div class="card-body"><span class="tag ${tagMap[w.cat][1]}">${tagMap[w.cat][0]} · 每下 ${w.per} XP</span><h3 style="margin:8px 0">${w.title}</h3><p style="color:#666;font-size:14px">${w.desc}</p><p style="color:#FF5A1F;font-weight:bold;margin-top:8px">觀看更多資訊 →</p></div></div>`).join(''); }
 function openWarm(i){currentWarm=i;const w=warms[i];document.getElementById('wImg').src=w.img;document.getElementById('wTag').textContent=tagMap[w.cat][0];document.getElementById('wTag').className='tag '+tagMap[w.cat][1];document.getElementById('wTitle').textContent=w.title;document.getElementById('wDesc').textContent=w.desc;document.getElementById('wTime').textContent=w.time;document.getElementById('wReps').textContent=w.reps;document.getElementById('wXpPer').textContent=`每下 ${w.per} XP`;document.getElementById('timerArea').style.display='none';document.getElementById('startBtn').style.display='inline-block';document.getElementById('warmModal').classList.add('open');}
+function openWarmSport(i){ const w=sports[i]; currentWarm=1000+i; document.getElementById('wImg').src=w.img; document.getElementById('wTag').textContent=tagMap[w.cat][0]; document.getElementById('wTag').className='tag '+tagMap[w.cat][1]; document.getElementById('wTitle').textContent=w.title; document.getElementById('wDesc').textContent=w.desc; document.getElementById('wTime').textContent=w.time; document.getElementById('wReps').textContent=w.reps; document.getElementById('wXpPer').textContent=`每下 ${w.per} XP`; document.getElementById('timerArea').style.display='none'; document.getElementById('startBtn').style.display='inline-block'; document.getElementById('warmModal').classList.add('open'); }
 function closeWarm(){stopTimer();document.getElementById('warmModal').classList.remove('open');}
-function askGoalWarm(){current='w'+currentWarm;document.getElementById('goalModal').classList.add('open');}
+function askGoalWarm(){ if(currentWarm>=1000){ alert('運動暫時唔支援目標，之後再加！'); return; } current='w'+currentWarm;document.getElementById('goalModal').classList.add('open');}
 let timerId=null,elapsed=0,pauseTimerId=null;
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function startTimer(){elapsed=0;document.getElementById('timerText').textContent='00:00';document.getElementById('timerArea').style.display='block';document.getElementById('startBtn').style.display='none';document.getElementById('pauseBtn').style.display='inline-block';document.getElementById('resumeBtn').style.display='none';document.getElementById('pauseHint').textContent='計時中...';clearInterval(timerId);timerId=setInterval(()=>{elapsed++;document.getElementById('timerText').textContent=fmt(elapsed);},1000);}
 function pauseTimer(){clearInterval(timerId);document.getElementById('pauseBtn').style.display='none';document.getElementById('resumeBtn').style.display='inline-block';let left=120;clearInterval(pauseTimerId);pauseTimerId=setInterval(()=>{left--;document.getElementById('pauseHint').textContent=`已暫停，仲有 ${left} 秒，唔㩒繼續會自動結束`;if(left<=0){clearInterval(pauseTimerId);finishWarm();}},1000);}
 function resumeTimer(){clearInterval(pauseTimerId);document.getElementById('pauseHint').textContent='計時中...';document.getElementById('pauseBtn').style.display='inline-block';document.getElementById('resumeBtn').style.display='none';timerId=setInterval(()=>{elapsed++;document.getElementById('timerText').textContent=fmt(elapsed);},1000);}
 function stopTimer(){clearInterval(timerId);clearInterval(pauseTimerId);}
-function finishWarm(){stopTimer();document.getElementById('finalTime').textContent=fmt(elapsed);const w=warms[currentWarm];document.getElementById('finishXpHint').textContent=`${w.title} · 每下 ${w.per} XP`;document.getElementById('finishModal').classList.add('open');}
+function finishWarm(){stopTimer();document.getElementById('finalTime').textContent=fmt(elapsed);const w=currentWarm>=1000?sports[currentWarm-1000]:warms[currentWarm];document.getElementById('finishXpHint').textContent=`${w.title} · 每下 ${w.per} XP`;document.getElementById('finishModal').classList.add('open');}
 function closeFinish(){document.getElementById('finishModal').classList.remove('open');}
-function updateFinishHint(){const v=parseInt(document.getElementById('repsInput').value||'0');const w=warms[currentWarm];document.getElementById('finishXpHint').textContent=`${v} 下 × ${w.per} XP = ${fmtXP(v*w.per)} XP`;}
-function saveWarmResult(){const reps=parseInt(document.getElementById('repsInput').value||'0');if(!reps||reps<=0)return alert('請輸入完成次數');const w=warms[currentWarm];const gain=reps*w.per;xp+=gain;warmCounts[currentWarm]=(warmCounts[currentWarm]||0)+reps;warmTimes[currentWarm]=(warmTimes[currentWarm]||0)+1;resetDailyWeekly();dailyDone.warm+=1;weeklyDone.warm+=1;addRecord('warm',w.title,gain,reps);saveAll();updateAll();closeFinish();closeWarm();alert(`🎉 完成 ${w.title}！${reps} 下 × ${w.per} XP = +${fmtXP(gain)} XP`);}
+function updateFinishHint(){const v=parseInt(document.getElementById('repsInput').value||'0');const w=currentWarm>=1000?sports[currentWarm-1000]:warms[currentWarm];document.getElementById('finishXpHint').textContent=`${v} 下 × ${w.per} XP = ${fmtXP(v*w.per)} XP`;}
+function saveWarmResult(){const reps=parseInt(document.getElementById('repsInput').value||'0');if(!reps||reps<=0)return alert('請輸入完成次數');const w=currentWarm>=1000?sports[currentWarm-1000]:warms[currentWarm];const gain=reps*w.per;xp+=gain;if(currentWarm<1000){ warmCounts[currentWarm]=(warmCounts[currentWarm]||0)+reps; warmTimes[currentWarm]=(warmTimes[currentWarm]||0)+1; } resetDailyWeekly();dailyDone.warm+=1;weeklyDone.warm+=1;addRecord('warm',w.title,gain,reps);saveAll();updateAll();closeFinish();closeWarm();alert(`🎉 完成 ${w.title}！${reps} 下 × ${w.per} XP = +${fmtXP(gain)} XP`);}
 function showRecordCat(cat){recordCat=cat;renderRecords();}
-function renderRecords(){
- let list=[];
- if(recordCat=='all') list=records;
- else if(recordCat=='food') list=records.filter(r=>r.type=='food'||r.type=='checkin'||r.type=='task');
- else list=records.filter(r=>r.type===recordCat);
- const el=document.getElementById('recordList');
- if(!list.length) el.innerHTML='<p style="color:#999">暫時未有呢類紀錄</p>';
- else el.innerHTML=list.map(r=>`<div class="card" style="margin-bottom:10px"><div class="card-body" style="display:flex;justify-content:space-between;gap:10px"><div><b>${r.name}</b><div style="font-size:13px;color:#666">${r.time} ${r.count?`· ${r.count} 下`:''}</div></div><b style="color:#FF5A1F">${r.xp>=0?'+':''}${fmtXP(Math.abs(r.xp))} XP</b></div></div>`).join('');
- el.innerHTML=`<p style="margin-bottom:12px;color:#666">總共 ${records.length} 條紀錄</p>`+el.innerHTML;
-}
+function renderRecords(){ let list=[]; if(recordCat=='all') list=records; else if(recordCat=='food') list=records.filter(r=>r.type=='food'||r.type=='checkin'||r.type=='task'); else list=records.filter(r=>r.type===recordCat); const el=document.getElementById('recordList'); if(!list.length) el.innerHTML='<p style="color:#999">暫時未有呢類紀錄</p>'; else el.innerHTML=list.map(r=>`<div class="card" style="margin-bottom:10px"><div class="card-body" style="display:flex;justify-content:space-between;gap:10px"><div><b>${r.name}</b><div style="font-size:13px;color:#666">${r.time} ${r.count?`· ${r.count} 下`:''}</div></div><b style="color:#FF5A1F">${r.xp>=0?'+':''}${fmtXP(Math.abs(r.xp))} XP</b></div></div>`).join(''); el.innerHTML=`<p style="margin-bottom:12px;color:#666">總共 ${records.length} 條紀錄</p>`+el.innerHTML; }
 function renderBattle(){document.getElementById('battleWin').textContent=battleStats.win;document.getElementById('battleLose').textContent=battleStats.lose;document.getElementById('battleStreak').textContent=battleStats.streak;document.getElementById('battleMax').textContent=battleStats.max;document.getElementById('battleTotal').textContent=battleStats.win+battleStats.lose;}
-function startMatch(){
- clearInterval(battleTimerId);
- initBots(); battleOpp=bots[Math.floor(Math.random()*bots.length)]; battleTask=warms[Math.floor(Math.random()*warms.length)];
- let s=0; const matchTime=3+Math.floor(Math.random()*3);
- document.getElementById('battleResult').innerHTML='';
- document.getElementById('battleArea').innerHTML=`<p>配對中... 正在搵對手</p><div style="font-size:36px;font-weight:bold;margin:12px 0" id="matchSec">已配對 0s</div><p style="color:#999">對手：??? · 項目：???</p>`;
- const matchId=setInterval(()=>{
- s++;
- const el=document.getElementById('matchSec'); if(el) el.textContent=`已配對 ${s}s`;
- if(s>=matchTime){
- clearInterval(matchId);
- document.getElementById('battleArea').innerHTML=`<p style="font-size:22px;font-weight:bold;color:#1A8A1A">配對成功 ✅</p><p>對手：<b>${battleOpp.name}</b> · Lv.${battleOpp.lv}<br>項目：<b>${battleTask.title}</b></p><div class="timer" id="countdown">3</div><p>準備... 3 秒後開始</p>`;
- let cd=3;
- const cdId=setInterval(()=>{
- cd--;
- const cEl=document.getElementById('countdown'); if(cEl) cEl.textContent=cd>0?cd:'GO!';
- if(cd<=0){ clearInterval(cdId); startBattleTimer(); }
- },1000);
- }
- },1000);
-}
-function startBattleTimer(){
- battleElapsed=0;
- document.getElementById('battleArea').innerHTML=`<p>對戰進行中！同對手一齊做 <b>${battleTask.title}</b></p><div class="vs">🫵 VS 🤖</div><div class="timer" id="battleTimer">0s</div><p id="battleHint" style="color:#666">第 10 秒開始，對手每秒有 5% 機會落敗，頂住！</p><button class="btn btn-grey" onclick="giveUpBattle()">😮‍💨 堅持唔住，認輸</button>`;
- battleTimerId=setInterval(()=>{
- battleElapsed++;
- const tEl=document.getElementById('battleTimer'); if(tEl) tEl.textContent=battleElapsed+'s';
- const hEl=document.getElementById('battleHint'); if(hEl) hEl.textContent= battleElapsed<10 ? `仲有 ${10-battleElapsed} 秒，對手就開始有機會落敗`: `第 ${battleElapsed} 秒，對手每秒 5% 機會落敗...`;
- if(battleElapsed>=10){ if(Math.random()<0.05){ clearInterval(battleTimerId); winBattle(); } }
- if(battleElapsed>=60){ clearInterval(battleTimerId); winBattle(); }
- },1000);
-}
-function winBattle(){
- xp+=100; battleStats.win++; battleStats.streak++; battleStats.max=Math.max(battleStats.max,battleStats.streak);
- addRecord('battle',`⚔️ 對戰勝利 vs ${battleOpp.name} · ${battleTask.title}`,100,battleElapsed);
- const line=winLines[Math.floor(Math.random()*winLines.length)];
- document.getElementById('battleResult').innerHTML=`<div class="task-box"><div class="win-big">🎉 勝利！</div><p style="font-size:18px;margin:10px 0">${line}</p><p>對手：${battleOpp.name}<br>項目：${battleTask.title}<br>堅持咗 ${battleElapsed} 秒</p><p style="font-size:22px;font-weight:bold;color:#1A8A1A;margin-top:10px">獲得經驗 +100 XP</p></div>`;
- document.getElementById('battleArea').innerHTML=`<p>對戰結束</p><div class="vs">🫵 VS 🤖</div><button class="btn btn-orange" style="font-size:18px;padding:14px 28px" onclick="startMatch()">🔍 再嚟一局</button>`;
- saveAll(); updateAll();
-}
-function giveUpBattle(){
- clearInterval(battleTimerId);
- xp=Math.max(0,xp-100); battleStats.lose++; battleStats.streak=0;
- addRecord('battle',`⚔️ 對戰落敗 vs ${battleOpp.name} · ${battleTask.title}`,-100,battleElapsed);
- const line=loseLines[Math.floor(Math.random()*loseLines.length)];
- document.getElementById('battleResult').innerHTML=`<div class="task-box"><div class="lose-small">💔 落敗...</div><p style="margin:10px 0">${line}</p><p>對手：${battleOpp.name}<br>項目：${battleTask.title}<br>堅持咗 ${battleElapsed} 秒</p><p style="font-weight:bold;color:#D60000;margin-top:10px">扣除經驗 -100 XP</p><p style="color:#666;font-size:13px">再接再厲，下一場贏返！</p></div>`;
- document.getElementById('battleArea').innerHTML=`<p>對戰結束</p><div class="vs">🫵 VS 🤖</div><button class="btn btn-orange" style="font-size:18px;padding:14px 28px" onclick="startMatch()">🔍 再嚟一局</button>`;
- saveAll(); updateAll();
-}
+function startMatch(){ clearInterval(battleTimerId); initBots(); battleOpp=bots[Math.floor(Math.random()*bots.length)]; battleTask=warms[Math.floor(Math.random()*warms.length)]; let s=0; const matchTime=3+Math.floor(Math.random()*3); document.getElementById('battleResult').innerHTML=''; document.getElementById('battleArea').innerHTML=`<p>配對中... 正在搵對手</p><div style="font-size:36px;font-weight:bold;margin:12px 0" id="matchSec">已配對 0s</div><p style="color:#999">對手：??? · 項目：???</p>`; const matchId=setInterval(()=>{ s++; const el=document.getElementById('matchSec'); if(el) el.textContent=`已配對 ${s}s`; if(s>=matchTime){ clearInterval(matchId); document.getElementById('battleArea').innerHTML=`<p style="font-size:22px;font-weight:bold;color:#1A8A1A">配對成功 ✅</p><p>對手：<b>${battleOpp.name}</b> · Lv.${battleOpp.lv}<br>項目：<b>${battleTask.title}</b></p><div class="timer" id="countdown">3</div><p>準備... 3 秒後開始</p>`; let cd=3; const cdId=setInterval(()=>{ cd--; const cEl=document.getElementById('countdown'); if(cEl) cEl.textContent=cd>0?cd:'GO!'; if(cd<=0){ clearInterval(cdId); startBattleTimer(); } },1000); } },1000); }
+function startBattleTimer(){ battleElapsed=0; document.getElementById('battleArea').innerHTML=`<p>對戰進行中！同對手一齊做 <b>${battleTask.title}</b></p><div class="vs">🫵 VS 🤖</div><div class="timer" id="battleTimer">0s</div><p id="battleHint" style="color:#666">第 10 秒開始，對手每秒有 5% 機會落敗，頂住！</p><button class="btn btn-grey" onclick="giveUpBattle()">😮‍💨 堅持唔住，認輸</button>`; battleTimerId=setInterval(()=>{ battleElapsed++; const tEl=document.getElementById('battleTimer'); if(tEl) tEl.textContent=battleElapsed+'s'; const hEl=document.getElementById('battleHint'); if(hEl) hEl.textContent= battleElapsed<10 ? `仲有 ${10-battleElapsed} 秒，對手就開始有機會落敗`: `第 ${battleElapsed} 秒，對手每秒 5% 機會落敗...`; if(battleElapsed>=10){ if(Math.random()<0.05){ clearInterval(battleTimerId); winBattle(); } } if(battleElapsed>=60){ clearInterval(battleTimerId); winBattle(); } },1000); }
+function winBattle(){ xp+=100; battleStats.win++; battleStats.streak++; battleStats.max=Math.max(battleStats.max,battleStats.streak); addRecord('battle',`⚔️ 對戰勝利 vs ${battleOpp.name} · ${battleTask.title}`,100,battleElapsed); const line=winLines[Math.floor(Math.random()*winLines.length)]; document.getElementById('battleResult').innerHTML=`<div class="task-box"><div class="win-big">🎉 勝利！</div><p style="font-size:18px;margin:10px 0">${line}</p><p>對手：${battleOpp.name}<br>項目：${battleTask.title}<br>堅持咗 ${battleElapsed} 秒</p><p style="font-size:22px;font-weight:bold;color:#1A8A1A;margin-top:10px">獲得經驗 +100 XP</p></div>`; document.getElementById('battleArea').innerHTML=`<p>對戰結束</p><div class="vs">🫵 VS 🤖</div><button class="btn btn-orange" style="font-size:18px;padding:14px 28px" onclick="startMatch()">🔍 再嚟一局</button>`; saveAll(); updateAll(); }
+function giveUpBattle(){ clearInterval(battleTimerId); xp=Math.max(0,xp-100); battleStats.lose++; battleStats.streak=0; addRecord('battle',`⚔️ 對戰落敗 vs ${battleOpp.name} · ${battleTask.title}`,-100,battleElapsed); const line=loseLines[Math.floor(Math.random()*loseLines.length)]; document.getElementById('battleResult').innerHTML=`<div class="task-box"><div class="lose-small">💔 落敗...</div><p style="margin:10px 0">${line}</p><p>對手：${battleOpp.name}<br>項目：${battleTask.title}<br>堅持咗 ${battleElapsed} 秒</p><p style="font-weight:bold;color:#D60000;margin-top:10px">扣除經驗 -100 XP</p><p style="color:#666;font-size:13px">再接再厲，下一場贏返！</p></div>`; document.getElementById('battleArea').innerHTML=`<p>對戰結束</p><div class="vs">🫵 VS 🤖</div><button class="btn btn-orange" style="font-size:18px;padding:14px 28px" onclick="startMatch()">🔍 再嚟一局</button>`; saveAll(); updateAll(); }
 function renderPhotos(){const g=document.getElementById('photoGallery');if(!photos.length){g.innerHTML='<p style="color:#999">未有圖片，㩒上面按鈕由手機圖庫加入。</p>';return;}const sorted=[...photos].sort((a,b)=>b.fav-a.fav);g.innerHTML=sorted.map(p=>{const realIdx=photos.indexOf(p);return `<div class="gallery-item">${p.fav?'<span style="position:absolute;top:6px;left:6px;background:#FFB800;padding:4px 8px;border-radius:99px;font-size:12px;font-weight:bold">❤️ 最喜愛</span>':''}<img src="${p.src}"><div class="acts"><button style="background:#FFB800" onclick="favPhoto(${realIdx})">${p.fav?'取消收藏':'❤️ 收藏'}</button><button style="background:#FF5A1F;color:white" onclick="delPhoto(${realIdx})">🗑️ 刪除</button></div></div>`}).join('');}
 function addPhoto(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{photos.push({src:e.target.result,fav:false});saveAll();updateAll();alert('圖片已加入圖庫！');};r.readAsDataURL(f);}
 function delPhoto(i){if(confirm('確定刪除呢張圖片？')){photos.splice(i,1);saveAll();updateAll();}}
 function favPhoto(i){photos[i].fav=!photos[i].fav;saveAll();updateAll();}
-renderRoutes();renderWarm();updateAll();
+renderRoutes();renderWarm();renderSport();updateAll();
 </script>
 </body>
 </html>
